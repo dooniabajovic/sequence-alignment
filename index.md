@@ -3,41 +3,40 @@ title: Unit 1
 layout: home
 ---
 
-## Unit 1: Introduction to Sequence Alignment and Why It Matters
+## Sequence Alignment: From Central Dogma to Real-World Pipelines
 
-#Overall learning outcomes of Unit 1 
-:white_check_mark: Explain why comparing biological sequences reveals function, ancestry and variation, and place alignment within the central dogma.
-:white_check_mark: Describe and hand-compute the Needleman-Wunsch (global) and Smith-Waterman (local) algorithms, and choose between them for a given question.
-:white_check_mark: Describe how practical aligners relate to those classical algorithms.
-:white_check_mark: Run a complete workflow from raw sequencer output (BCL) to FASTQ to aligned BAM using two different aligners, and compare the results.
+# Overview 
 
-This is a *bare-minimum* template to create a Jekyll site that uses the [Just the Docs] theme. You can easily set the created site to be published on [GitHub Pages] – the [README] file explains how to do that, along with other details.
+Audience: This RLO is tailored to students in the Masters of Computer Science at Athabasca University who are planning on a Bioinformatics focus area path, however, it is suited for all who are interested in algorithms which power sequence alignment and real world application of sequence alignment. 
 
-If [Jekyll] is installed on your computer, you can also build and preview the created site *locally*. This lets you test changes before committing them, and avoids waiting for GitHub Pages.[^1] And you will be able to deploy your local build to a different platform than GitHub Pages.
+**Overall learning outcomes:** After completing this RLO a learner can: 
+- Explaining why comparing biological sequences is important in determining function and variation and understand how sequence alignment places within the central dogma of molecular biology
+- Describe and computer Needleman-Wunsch (Global) and Smith-Waterman (local) algorithms and when to use which. 
+Understand how these algorithms are used in bioinformatics pipelines.
+- Understand how these algorithms are used in bioinformatics pipelines. 
 
-More specifically, the created site:
+## Unit 1: Introduction to Sequence Alignment and Why it Matters
 
-- uses a gem-based approach, i.e. uses a `Gemfile` and loads the `just-the-docs` gem
-- uses the [GitHub Pages / Actions workflow] to build and publish the site on GitHub Pages
+# 1.1 The Central Dogma of Molecular Biology 
 
-Other than that, you're free to customize sites that you create with this template, however you like. You can easily change the versions of `just-the-docs` and Jekyll it uses, as well as adding further plugins.
+Every cell in the human body has a molecule called DNA, which stores hereditary information. It is written by four base pairs: adenine (A), thymine (T), guanine (G) and cytosine (C) . DNA is a sequence of around 3.1 billion base pairs (Nurk et al, 2022) and is separated into 46 chromosomes, arranged in 23 pairs, one from mom and one from dad! DNA forms a double helix: two strands each with bases, which are held together by hydrogen bonds and a complementary base. These complementary base pairs are specific, adenine can only pair with thymine and guanine only with cytosine. 
 
-[Browse our documentation][Just the Docs] to learn more about how to use this theme.
+The central dogma of molecular biology was first presented by Francis Crick in 1958 (Crick, 2958), the core idea being: Sequence information flows between DNA to RNA to protein. DNA is replicated into DNA, it is then transcribed into RNA and RNA is translated into proteins. Figure 1 breaks down the central dogma at a high level. 
 
-To get started with creating a site, simply:
+** Transcription **
 
-1. click "[use this template]" to create a GitHub repository
-2. go to Settings > Pages > Build and deployment > Source, and select GitHub Actions
+Genes are stretches of DNA that are transcribed into RNA, these genes are split into exons and introns, with exons being the final segment used in transcription, they are the building blocks of what will eventually become proteins. First step in the transcription process is the DNA being copied, there are two strands, the template and non template strand. The template strand is used for transcription. RNA polymerase, an enzyme, reads the template strand and creates an RNA molecule. As is the case with DNA, the RNA has pairings; guanine and cytosine still pair together, however, thymine becomes uracil (U) and pairs with adenine. This then becomes pre-mRNA, which undergoes splicing and here the introns are spliced out leaving only exons becoming mature mRNA. 
 
-If you want to maintain your docs in the `docs` directory of an existing project repo, see [Hosting your docs from an existing project repo](https://github.com/just-the-docs/just-the-docs-template/blob/main/README.md#hosting-your-docs-from-an-existing-project-repo) in the template README.
+** Translation ** 
 
-----
+Translation is the second step in the process, this takes the mature RNA and begins to reach each base pair as three-letter codons, which specify an amino acid. There is a start sequence within the mature mRNA, AUG, which begins the process of creating a peptide which eventually becomes a protein, and three sets of stop codons (UAA, UAG or UGA) which tell the translation process to stop, which create the final peptide sequence. This sequence of amino acids, then undergoes a folding process and becomes the final protein. 
 
-[^1]: [It can take up to 10 minutes for changes to your site to publish after you push the changes to GitHub](https://docs.github.com/en/pages/setting-up-a-github-pages-site-with-jekyll/creating-a-github-pages-site-with-jekyll#creating-your-site).
 
-[Just the Docs]: https://just-the-docs.github.io/just-the-docs/
-[GitHub Pages]: https://docs.github.com/en/pages
-[README]: https://github.com/just-the-docs/just-the-docs-template/blob/main/README.md
-[Jekyll]: https://jekyllrb.com
-[GitHub Pages / Actions workflow]: https://github.blog/changelog/2022-07-27-github-pages-custom-github-actions-workflows-beta/
-[use this template]: https://github.com/just-the-docs/just-the-docs-template/generate
+** To summarize ** 
+Replication: DNA is copied to DNA. 
+Transcription: DNA is transcribed into RNA, with uracil (U) replacing thymine (T) 
+Splicing: Introns are removed and exons are joined. 
+Translation: The mRNA is read in codons from the starting 3-letter codon (AUG) through to a stop codon, to build a protein. 
+
+
+
