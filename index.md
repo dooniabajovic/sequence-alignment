@@ -143,6 +143,8 @@ For A and A, which is a match:
 * Left: \-1 \+ (-1) \= \-2
 
 The best score is 1, so we enter 1\.
+
+
 <img src="assets/NW_2.png" alt="nw_2" width="300"/>
 
 **Step 4: Continue across the row.** For the next cell, T and A are a mismatch, so the diagonal candidate uses the mismatch score of \-1:
@@ -278,7 +280,7 @@ In our previous unit we went through how dynamic programming breaks down the eno
 2. **Extend:** at each candidate location, run a *banded or SIMD-accelerated Smith-Waterman or Needleman-Wunsch-style alignment* to score and finalize the alignment.(Farrar, 2007\)
 
 
-### BWA-MEM in brief
+**BWA-MEM in brief**
 
 BWA-MEM is considered a local alignment extending the Smith-Waterman algorithm (Li, 2013). 
 
@@ -289,7 +291,7 @@ Its main features are:
 * **Paired-end handling.** It infers the insert-size distribution from a batch of reads and can use Smith-Waterman to rescue a mate that was not found by seeding (Li, 2013).  
 * **Typical use.** Whole-genome and exome sequencing and variant calling, where accurate handling of mismatches, indels and clipped ends matters.
 
-### Bowtie2 in brief
+**Bowtie2 in brief**
 
 Bowtie2 combines an FM-index with SIMD-accelerated dynamic programming to align reads quickly while using little memory (Langmead & Salzberg, 2012). This is considered an **end-to-end** alignment, such that every base of the read is part of the alignment. 
 
