@@ -31,7 +31,7 @@ DNA forms a double helix: two strands, each carrying a sequence of bases, held t
 
 The central dogma of molecular biology was first presented by Francis Crick in 1958 (Crick, 1958\) and restated in 1970 (Crick, 1970). Its core idea is that sequence information flows from DNA to RNA to protein: DNA is replicated into DNA, transcribed into RNA, and RNA is translated into protein. Figure 1 shows the central dogma at a high level.
 
-![Alignment of two sequences](assets/seq_alignment.png)
+![cental dogma](assets/RLO.mp4)
 
 ## Transcription 
 
@@ -53,16 +53,7 @@ The example below shows an alignment between two species, a human and a chimpanz
 
 *Example at the DNA level between species (human and chimpanzee mitochondrial DNA; source: BLAST, Pan troglodytes mitochondrion EU095335.1):*
 
-(human-chimp) 
-
-TCACCCTCTAAATCACC---ACGATCAAAAGGAACAAGCATCAAGCACGC--AGCAATG
-
-\|\|\|\|\|\|\|\|\|\|\|\|\|\|\|\|\| \|\|\|\|\|\|\|\|\|\|\|\|\|\|\|\| \|\|\|\|\|\|\|\|\| \|\|\|\|\|\|\|\|\|\|\|\|\|\|
-
-\-CACCCTCTAAATCACCATGATCAAAAGGAACAAGTATCAAGCACACAGCAATGCAGCTC
-
-**Human genome mitochondrion**   
-**Pan troglodytes mitochondrion EU095335.1 (Source BLAST)** 
+![Alignment of two sequences](assets/seq_alignment.png)
 
 Sequence alignment helps researchers identify regions of similarity and, just as importantly, regions of difference. Two important uses are tracing ancestry, to infer evolutionary relationships between species, and finding genetic differences that are linked to disease.
 
