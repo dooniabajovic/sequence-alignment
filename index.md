@@ -31,7 +31,11 @@ DNA forms a double helix: two strands, each carrying a sequence of bases, held t
 
 The central dogma of molecular biology was first presented by Francis Crick in 1958 (Crick, 1958\) and restated in 1970 (Crick, 1970). Its core idea is that sequence information flows from DNA to RNA to protein: DNA is replicated into DNA, transcribed into RNA, and RNA is translated into protein. Figure 1 shows the central dogma at a high level.
 
-![cental dogma](assets/RLO.mp4)
+<video controls playsinline preload="metadata" width="720">
+  <source src="assets/RLO.mp4" type="video/mp4">
+  Your browser doesn't support embedded video.
+  <a href="assets/RLO.mp4">Download the video</a>
+</video>
 
 ## Transcription 
 
