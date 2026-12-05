@@ -235,7 +235,7 @@ The final local alignment is shown below.
 | Score is read from | Bottom-right cell | Highest cell in the matrix |
 | Traceback | Corner to corner | From the best cell until a 0 |
 | Time | O(mn) | O(mn) |
-| Memory | O(mn) (or linear with Hirschberg) | O(mn) |
+| Memory | O(mn) | O(mn) |
 | Scoring requirement | None special | Expected score of a random pair must be negative, otherwise alignments grow to cover everything |
 
 ## Unit 2.4. Global Vs Local. When to use which? 
