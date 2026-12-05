@@ -1,6 +1,5 @@
 ---
 title: Unit 1: Introduction to Sequence Alignment and Why it Matters
-title: Unit 2: Pairwise sequence alignment
 layout: home
 ---
 
