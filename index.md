@@ -1,5 +1,5 @@
 ---
-title: RLO: Sequence Alignment
+title: Sequence 
 layout: home
 ---
 
