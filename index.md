@@ -1,5 +1,5 @@
 ---
-title: Unit 1: Introduction to Sequence Alignment and Why it Matters
+title: unit 1
 layout: home
 ---
 
