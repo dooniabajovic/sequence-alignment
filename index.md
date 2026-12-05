@@ -143,7 +143,7 @@ For A and A, which is a match:
 * Left: \-1 \+ (-1) \= \-2
 
 The best score is 1, so we enter 1\.
-<img src="assets/NW_2.png" alt="nw_2" width="200"/>
+<img src="assets/NW_2.png" alt="nw_2" width="100"/>
 
 **Step 4: Continue across the row.** For the next cell, T and A are a mismatch, so the diagonal candidate uses the mismatch score of \-1:
 
