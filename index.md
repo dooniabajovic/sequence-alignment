@@ -1,5 +1,6 @@
 ---
-title: Unit 1
+title: Unit 1: Introduction to Sequence Alignment and Why it Matters
+title: Unit 2: Pairwise sequence alignment
 layout: home
 ---
 
@@ -86,8 +87,6 @@ Check your understanding (Unit 1\)
 1. In which direction does information flow in the standard central dogma?  
 2. Why is the central dogma important in sequence alignment?   
 3. What does a gap in an alignment represent?
-
-PAGE BREAK MD FILE 
 
 # Unit 2: Pairwise sequence alignment
 
