@@ -3,39 +3,262 @@ title: Unit 1
 layout: home
 ---
 
-## Sequence Alignment: From Central Dogma to Real-World Pipelines
+# Sequence Alignment: From Central Dogma to Real-World Pipelines
 
-# Overview 
+### Overview 
 
-Audience: This RLO is tailored to students in the Masters of Computer Science at Athabasca University who are planning on a Bioinformatics focus area path, however, it is suited for all who are interested in algorithms which power sequence alignment and real world application of sequence alignment. 
+**Audience:** This RLO is tailored to students in the Masters of Computer Science at Athabasca University who are planning on a Bioinformatics focus area path. It is also suitable for anyone interested in the algorithms that power sequence alignment and in how alignment is used in practice.
 
 **Overall learning outcomes:** After completing this RLO a learner can: 
-- Explaining why comparing biological sequences is important in determining function and variation and understand how sequence alignment places within the central dogma of molecular biology
-- Describe and computer Needleman-Wunsch (Global) and Smith-Waterman (local) algorithms and when to use which. 
-Understand how these algorithms are used in bioinformatics pipelines.
-- Understand how these algorithms are used in bioinformatics pipelines. 
 
-## Unit 1: Introduction to Sequence Alignment and Why it Matters
+1. Explain why comparing biological sequences is important for determining function and variation, and describe where sequence alignment fits within the central dogma of molecular biology.  
+2. Describe and compute the Needleman-Wunsch (global) and Smith-Waterman (local) algorithms, and decide when to use each.  
+3. Explain how these algorithms are used in bioinformatics pipelines.
 
-# 1.1 The Central Dogma of Molecular Biology 
+# Unit 1: Introduction to Sequence Alignment and Why it Matters
 
-Every cell in the human body has a molecule called DNA, which stores hereditary information. It is written by four base pairs: adenine (A), thymine (T), guanine (G) and cytosine (C) . DNA is a sequence of around 3.1 billion base pairs (Nurk et al, 2022) and is separated into 46 chromosomes, arranged in 23 pairs, one from mom and one from dad! DNA forms a double helix: two strands each with bases, which are held together by hydrogen bonds and a complementary base. These complementary base pairs are specific, adenine can only pair with thymine and guanine only with cytosine. 
+**Learning objectives** 
 
-The central dogma of molecular biology was first presented by Francis Crick in 1958 (Crick, 2958), the core idea being: Sequence information flows between DNA to RNA to protein. DNA is replicated into DNA, it is then transcribed into RNA and RNA is translated into proteins. Figure 1 breaks down the central dogma at a high level. 
+- State the central dogma of molecular biology   
+- Define sequence alignment, homology, identity, similarity and gap   
+- Give real world examples of alignment 
 
-** Transcription **
+## 1.1 The Central Dogma of Molecular Biology 
 
-Genes are stretches of DNA that are transcribed into RNA, these genes are split into exons and introns, with exons being the final segment used in transcription, they are the building blocks of what will eventually become proteins. First step in the transcription process is the DNA being copied, there are two strands, the template and non template strand. The template strand is used for transcription. RNA polymerase, an enzyme, reads the template strand and creates an RNA molecule. As is the case with DNA, the RNA has pairings; guanine and cytosine still pair together, however, thymine becomes uracil (U) and pairs with adenine. This then becomes pre-mRNA, which undergoes splicing and here the introns are spliced out leaving only exons becoming mature mRNA. 
+Nearly every cell in the human body contains DNA, a molecule that stores hereditary information. DNA is written in an alphabet of four bases: adenine (A), thymine (T), guanine (G) and cytosine (C). Each base is attached to a sugar and a phosphate group to form a unit called a nucleotide. One complete set of human chromosomes contains about 3.1 billion base pairs (Nurk et al., 2022). Because we inherit one set from each parent, most cells hold two sets, packaged into 46 chromosomes arranged in 23 pairs: one chromosome of each pair from our mother and one from our father.
 
-** Translation ** 
+DNA forms a double helix: two strands, each carrying a sequence of bases, held together by hydrogen bonds between complementary bases. The pairing is specific. Adenine pairs only with thymine, and guanine pairs only with cytosine. A base together with its partner on the opposite strand is called a base pair.
 
-Translation is the second step in the process, this takes the mature RNA and begins to reach each base pair as three-letter codons, which specify an amino acid. There is a start sequence within the mature mRNA, AUG, which begins the process of creating a peptide which eventually becomes a protein, and three sets of stop codons (UAA, UAG or UGA) which tell the translation process to stop, which create the final peptide sequence. This sequence of amino acids, then undergoes a folding process and becomes the final protein. 
+The central dogma of molecular biology was first presented by Francis Crick in 1958 (Crick, 1958\) and restated in 1970 (Crick, 1970). Its core idea is that sequence information flows from DNA to RNA to protein: DNA is replicated into DNA, transcribed into RNA, and RNA is translated into protein. Figure 1 shows the central dogma at a high level.
 
+\[\*\*\*\* Insert figure\*\*\*\*\]
 
-** To summarize ** 
-Replication: DNA is copied to DNA. 
-Transcription: DNA is transcribed into RNA, with uracil (U) replacing thymine (T) 
-Splicing: Introns are removed and exons are joined. 
-Translation: The mRNA is read in codons from the starting 3-letter codon (AUG) through to a stop codon, to build a protein. 
+## Transcription 
 
+Genes are stretches of DNA that are transcribed into RNA. In humans, most genes are split into **exons** and **introns**. Exons are the segments that are kept in the final RNA message and, in protein-coding genes, carry the information used to build the protein. Introns lie between the exons and are removed.
 
+To begin transcription, the two DNA strands separate locally at the gene. One strand, the **template strand**, is read. The other, the **non-template (coding) strand**, is not read for that gene. The enzyme RNA polymerase reads the template strand and builds a complementary RNA molecule. RNA also uses base pairing, with one difference: RNA contains uracil (U) in place of thymine. Guanine still pairs with cytosine, and adenine in the template pairs with uracil in the RNA.
+
+The first product is **pre-mRNA**, which contains both exons and introns. During **splicing**, the introns are removed and the exons are joined, producing **mature mRNA**.
+
+## Translation 
+
+Translation takes place at the ribosome, which reads the mature mRNA in groups of three bases called **codons**. Each codon specifies an amino acid or a signal to stop. Translation begins at a start codon, AUG, which codes for methionine. The ribosome then adds amino acids one after another until it reaches one of three stop codons (UAA, UAG or UGA). Stop codons code for no amino acid and end the process. The resulting chain of amino acids, called a polypeptide, then folds into a functional protein.
+
+## 1.2 Why is sequence alignment important?
+
+A sequence alignment arranges sequences so that similar regions line up. In this RLO we focus on pairwise alignment, which compares two sequences; multiple sequence alignment compares three or more. When two sequences do not match perfectly, gaps are inserted to represent insertions or deletions that occurred during evolution or that distinguish individuals.
+
+The example below shows an alignment between two species, a human and a chimpanzee. The two genomes are very similar: depending on how the comparison is measured, roughly 96 to 99 percent of the sequence is identical (Chimpanzee Sequencing and Analysis Consortium, 2005). What separates us are differences such as substitutions, insertions and deletions, some of which change how proteins work and many of which change when and where genes are switched on. There is far more to the differences between species than this, but the example shows what alignment is used for in practice.
+
+*Example at the DNA level between species (human and chimpanzee mitochondrial DNA; source: BLAST, Pan troglodytes mitochondrion EU095335.1):*
+
+(human-chimp) 
+
+TCACCCTCTAAATCACC---ACGATCAAAAGGAACAAGCATCAAGCACGC--AGCAATG
+
+\|\|\|\|\|\|\|\|\|\|\|\|\|\|\|\|\| \|\|\|\|\|\|\|\|\|\|\|\|\|\|\|\| \|\|\|\|\|\|\|\|\| \|\|\|\|\|\|\|\|\|\|\|\|\|\|
+
+\-CACCCTCTAAATCACCATGATCAAAAGGAACAAGTATCAAGCACACAGCAATGCAGCTC
+
+**Human genome mitochondrion**   
+**Pan troglodytes mitochondrion EU095335.1 (Source BLAST)** 
+
+Sequence alignment helps researchers identify regions of similarity and, just as importantly, regions of difference. Two important uses are tracing ancestry, to infer evolutionary relationships between species, and finding genetic differences that are linked to disease.
+
+Understanding why alignment matters will help you decide which algorithm to use. Different questions call for different methods, and choosing the right one affects the quality and accuracy of the result.
+
+**A real-world example.** Suppose a patient's grandmother had breast cancer. Sequencing the patient's *BRCA1* gene can help clinicians understand the patient's inherited risk. In practice, the patient provides a blood sample, and a targeted panel sequences the DNA at the *BRCA1* gene. The resulting sequence reads are then aligned to a **reference genome**. A standard human reference such as GRCh38 (also called hg38) is widely used so that results can be compared between laboratories. It is a composite assembled from the DNA of several individuals, and newer references, such as the complete T2T-CHM13 genome, are also available (Nurk et al., 2022). Once the patient's sequence is aligned, differences between the patient and the reference become visible. Some of these differences, called variants, are linked to disease. This is why alignment matters: it helps practitioners understand a patient's health and risks and can lead to earlier treatment and better outcomes.
+
+We now look at the two most common alignment algorithms: global and local alignment.
+
+\#To Summarize: 
+
+- **Replication:** DNA is copied to DNA.   
+- **Transcription:** DNA is transcribed into RNA, with uracil (U) replacing thymine (T)   
+- **Splicing:** Introns are removed and exons are joined.   
+- **Translation:** The mRNA is read in codons from the starting 3-letter codon (AUG) through to a stop codon, to build a protein.   
+- Insertions, deletions and mutations in DNA can affect the structure and function of a protein. Our shared ancestry keeps us similar to other species, while insertions, deletions and other differences set us apart.  
+- Sequence alignment shows where genomes differ. With an understanding of the central dogma, we can better judge how those differences affect important regions.
+
+Check your understanding (Unit 1\) 
+
+1. In which direction does information flow in the standard central dogma?  
+2. Why is the central dogma important in sequence alignment?   
+3. What does a gap in an alignment represent?
+
+PAGE BREAK MD FILE 
+
+# Unit 2: Pairwise sequence alignment
+
+**Learning objectives** 
+
+- Explain scoring schemes: match, mismatch and gap penalties   
+- Explore a dynamic programming matrix and traceback alignments for both local and global alignment   
+- Decide when to use global versus local alignment 
+
+## Unit 2.1. How does sequence alignment utilize dynamic programming? 
+
+The main idea of dynamic programming is to break a large problem into smaller subproblems, solve each one once, and reuse the stored answers. This suits sequence alignment well. The two sequences may be very long, so dynamic programming works through them one position at a time, base by base, and at each step uses the results already calculated for the earlier positions.
+
+In practice, a **scoring matrix** is created with one sequence along the X-axis and the other along the Y-axis. Each cell holds the best score for aligning the sequence up to that point. Three scoring parameters are needed, for both global and local alignment:
+
+* **Match:** the value assigned when the two bases being compared are the same.  
+* **Mismatch:** the value assigned when the two bases being compared are different.  
+* **Gap penalty:** the value assigned when a gap is inserted.
+
+All three can be adjusted depending on the data and how conservative the analysis should be. For example, consider the following when choosing a gap penalty.
+
+**Use a stronger (more negative) gap penalty when:**
+
+* the sequences are closely related, for example human to human, looking for point mutations;  
+* few insertions or deletions are expected;  
+* you want to discourage excessive gaps.
+
+**Use a weaker gap penalty when:**
+
+* the sequences have diverged over a long evolutionary time, for example comparing a human with a bird;  
+* insertions and deletions are expected;  
+* sequences have different lengths.
+
+## Unit 2.2. Global Sequence Alignment
+
+Global sequence alignment takes two sequences and attempts to align them from end to end. The most common algorithm for global alignment is the Needleman-Wunsch algorithm. Below is an example of how we would employ dynamic programming to align 2 sequences of 8 characters in length using the Needleman-Wunsch algorithm. 
+
+We need to decide the scoring parameters for 3 properties:  
+
+1. Match \- The value we assign when the two base pairs in comparison match. In the case below we use \+1   
+2. Mismatch: \-1   
+3. Gap penalty: \-1 
+
+**Step 1: Build the matrix.** Construct a two-dimensional matrix with sequence 1 along the top and sequence 2 down the side, one base per column and row, plus an extra first row and column. Label the positions of sequence 1 as i and the positions of sequence 2 as j.
+
+**Step 2: Initialize the first row and column.** These cells hold accumulating gap penalties: 0, \-1, \-2, \-3, and so on, decreasing from left to right and from top to bottom. This is because aligning the first *n* bases of one sequence against nothing requires *n* gaps, each costing the gap penalty. A gap represents an insertion or deletion, which is an evolutionary change and should carry a cost. We want the alignment with the best overall score, not one that uses unlimited free gaps.
+
+![][image1]
+
+**Step 3: Fill in the first cell.** Compare the first base of sequence 1 with the first base of sequence 2 (A and A). Each cell takes the **maximum** of three candidate scores:
+
+* **Diagonal:** the score in the diagonal cell plus the match or mismatch score.  
+* **Up:** the score in the cell above plus the gap penalty.  
+* **Left:** the score in the cell to the left plus the gap penalty.
+
+For A and A, which is a match:
+
+* Diagonal: 0 \+ 1 \= 1  
+* Up: \-1 \+ (-1) \= \-2  
+* Left: \-1 \+ (-1) \= \-2
+
+The best score is 1, so we enter 1\.
+
+![][image2]
+
+**Step 4: Continue across the row.** For the next cell, T and A are a mismatch, so the diagonal candidate uses the mismatch score of \-1:
+
+* Diagonal: \-1 \+ (-1) \= \-2  
+* Up: \-2 \+ (-1) \= \-3  
+* Left: 1 \+ (-1) \= 0
+
+The best score is 0, so we enter 0\.
+
+# ![][image3]
+
+**Step 5: Complete the matrix.** Continue from left to right and top to bottom using the same rule. The finished matrix is shown below.
+
+![][image4]
+
+**Step 6: Trace back.** The alignment is found by following the path back from the bottom-right cell to the top-left cell, always moving to the cell that the score came from. The path is highlighted below.
+
+![][image5] 
+
+In the last cell, the final bases are G and G, which match, and the cell holds 6\. We check where the 6 came from:
+
+* Diagonal: 5 \+ 1 \= 6  
+* Up: 4 \+ (-1) \= 3  
+* Left: 4 \+ (-1) \= 3
+
+The score came from the diagonal cell (5), so we draw an arrow to it and continue from there. A **diagonal step** lines up two bases. A **horizontal or vertical step** means that one sequence has a gap at that position. In this example the path includes a horizontal step between A and T, which tells us a gap occurs here.
+
+![][image6]
+
+To see a gap in the traceback, look at the point where the optimal score comes from the cell beside it rather than the diagonal cell. Before and after the gap, the path continues to follow the optimal route.
+
+![][image7]
+
+The final global alignment is shown below.
+
+![][image8]  
+ 
+
+## Unit 2.3. Local Sequence Alignment
+
+Local alignment finds the best-scoring matching region between two sequences and ignores poorly matching ends. The most common algorithm is Smith-Waterman (Smith & Waterman, 1981). The example below uses these scoring parameters:
+
+* **Match:** \+1  
+* **Mismatch:** \-1  
+* **Gap penalty:** \-2
+
+A stronger gap penalty is used here to make gaps more costly than mismatches, which favors regions that match without gaps. Because this example uses a different gap penalty from the global example, the two scores cannot be compared directly.
+
+**Step 1: Build and initialize the matrix.** Build the matrix as before, with sequence 1 along the X-axis and sequence 2 along the Y-axis. This is where Smith-Waterman differs from Needleman-Wunsch: the first row and column are initialized with **0**, not with accumulating gap penalties, because an alignment is allowed to start anywhere.
+
+![][image9]
+
+**Step 2: Fill in the cells.** The first cell, A and A, is a match, so the diagonal candidate is 0 \+ 1 \= 1\. The up and left candidates are lower, so we enter 1\.
+
+![][image10]
+
+For the next cell, T and G are a mismatch, so the diagonal candidate uses the mismatch score of \-1, and the other two candidates use the gap penalty of \-2. Here is the second difference from global alignment: if the best of the candidates is negative, we enter **0** instead of the negative value. A local alignment matrix therefore contains only 0 and positive values. 
+
+![][image11]
+
+Following this logic, we fill the whole matrix.
+
+![][image12]  
+**Step 3\. Trace back.** The alignment is found by following the path back from the bottom-right cell to the top-left cell, always moving to the cell that the score came from. The path is highlighted below.
+
+![][image13]
+
+The traceback starts at the **highest-scoring cell**, which in this example is the last cell, and follows the optimal path back until it reaches a cell with a score of 0\. From the last cell, the best score comes from the diagonal cell, where 5 \+ 1 \= 6\. We continue up the matrix in the same way.
+
+![][image14]
+
+At the mismatch between A and T, the score we would assign is \-1 added to the diagonal score, but the best value we can enter is 0\. A 0 marks the point where the alignment stops, so the local alignment ends here. In this example the traceback stops at index i2, j1. The local alignment is shorter than the global alignment because it leaves out the poorly matching region.
+
+![][image15]
+
+The final local alignment is shown below.
+
+![][image16]
+
+**Needleman-Wunsch versus Smith-Waterman at a glance**
+
+| Feature | Needleman-Wunsch | Smith-Waterman |
+| :---- | :---- | :---- |
+| Type | Global | Local |
+| Question answered | How well do these two sequences match overall? | What is the best matching region shared by them? |
+| Initialization | Accumulating gap penalties | Zeros |
+| Negative scores | Allowed anywhere | Reset to 0 |
+| Score is read from | Bottom-right cell | Highest cell in the matrix |
+| Traceback | Corner to corner | From the best cell until a 0 |
+| Time | O(mn) | O(mn) |
+| Memory | O(mn) (or linear with Hirschberg) | O(mn) |
+| Scoring requirement | None special | Expected score of a random pair must be negative, otherwise alignments grow to cover everything |
+
+## Unit 2.4. Global Vs Local. When to use which? 
+
+As we can see from our dynamic programming that our final alignments differ quite significantly between the two algorithms, so when to use which? Below is a comparison view of when we would use which, and why. 
+
+|  | Global (Needleman-Wunsch) | Local (Smith-Waterman)  |
+| :---- | :---- | :---- |
+| Sequence are similar and the whole length are of similar size | X  |  |
+| Only part of the sequences are expected to match |  | X |
+| You are searching for any region of similarity  |  | X |
+| You don't know much about the data and want to choose the safer algorithm  |  | X |
+| Comparing genes between two related species. Primate vs Human.  | X |  |
+| Comparing conserved regions of the genome. Human vs Human. |  | X |
+
+**Check your understanding (Unit 2\)**
+
+- For both local and global alignment, take the blank matrices and fill them in with a gap penalty of your choice. How would the output of the local alignment change if the gap penalty were \-1?  
+- You are comparing a mother's and a daughter's DNA sample to see whether a mutation is present in one but not the other. Which algorithm is better suited, and why?
