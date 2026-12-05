@@ -143,7 +143,7 @@ For A and A, which is a match:
 * Left: \-1 \+ (-1) \= \-2
 
 The best score is 1, so we enter 1\.
-<img src="assets/NW_2.png" alt="nw_2" width="100"/>
+<img src="assets/NW_2.png" alt="nw_2" width="300"/>
 
 **Step 4: Continue across the row.** For the next cell, T and A are a mismatch, so the diagonal candidate uses the mismatch score of \-1:
 
@@ -153,7 +153,7 @@ The best score is 1, so we enter 1\.
 
 The best score is 0, so we enter 0\.
 
-![NW 3](assets/NW_3.png)
+<img src="assets/NW_3.png" alt="nw_3" width="300"/>
 
 **Step 5: Complete the matrix.** Continue from left to right and top to bottom using the same rule. The finished matrix is shown below.
 
@@ -171,15 +171,15 @@ In the last cell, the final bases are G and G, which match, and the cell holds 6
 
 The score came from the diagonal cell (5), so we draw an arrow to it and continue from there. A **diagonal step** lines up two bases. A **horizontal or vertical step** means that one sequence has a gap at that position. In this example the path includes a horizontal step between A and T, which tells us a gap occurs here.
 
-![NW 6](assets/NW_6.png)
+<img src="assets/NW_6.png" alt="nw_6" width="300"/>
 
 To see a gap in the traceback, look at the point where the optimal score comes from the cell beside it rather than the diagonal cell. Before and after the gap, the path continues to follow the optimal route.
 
-![NW 7](assets/NW_7.png)
+<img src="assets/NW_7.png" alt="nw_7" width="300"/>
 
 The final global alignment is shown below.
 
-![NW 8](assets/NW_8.png)
+<img src="assets/NW_8.png" alt="nw_8" width="300"/>
  
 
 ## Unit 2.3. Local Sequence Alignment
@@ -198,11 +198,13 @@ A stronger gap penalty is used here to make gaps more costly than mismatches, wh
 
 **Step 2: Fill in the cells.** The first cell, A and A, is a match, so the diagonal candidate is 0 \+ 1 \= 1\. The up and left candidates are lower, so we enter 1\.
 
-![SW 2](assets/SW_2.png)
+<img src="assets/SW_2.png" alt="sw_2" width="300"/>
+ 
 
 For the next cell, T and G are a mismatch, so the diagonal candidate uses the mismatch score of \-1, and the other two candidates use the gap penalty of \-2. Here is the second difference from global alignment: if the best of the candidates is negative, we enter **0** instead of the negative value. A local alignment matrix therefore contains only 0 and positive values. 
 
-![SW 3](assets/SW_3.png)
+<img src="assets/SW_3.png" alt="sw_3" width="300"/>
+ 
 
 Following this logic, we fill the whole matrix.
 
@@ -213,15 +215,18 @@ Following this logic, we fill the whole matrix.
 
 The traceback starts at the **highest-scoring cell**, which in this example is the last cell, and follows the optimal path back until it reaches a cell with a score of 0\. From the last cell, the best score comes from the diagonal cell, where 5 \+ 1 \= 6\. We continue up the matrix in the same way.
 
-![SW 6](assets/SW_6.png)
+<img src="assets/SW_6.png" alt="sw_6" width="300"/>
+ 
 
 At the mismatch between A and T, the score we would assign is \-1 added to the diagonal score, but the best value we can enter is 0\. A 0 marks the point where the alignment stops, so the local alignment ends here. In this example the traceback stops at index i2, j1. The local alignment is shorter than the global alignment because it leaves out the poorly matching region.
 
-![SW 7](assets/SW_7.png)
+<img src="assets/SW_7.png" alt="sw_7" width="300"/>
+ 
 
 The final local alignment is shown below.
 
-![SW 8](assets/SW_8.png)
+<img src="assets/SW_8.png" alt="sw_8" width="300"/>
+ 
 
 **Needleman-Wunsch versus Smith-Waterman at a glance**
 
