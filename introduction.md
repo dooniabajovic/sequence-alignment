@@ -19,4 +19,6 @@ nav_order: 1
 Authored by: Dunja Breberina 
 
 **Special thanks to** This webpage is using the Just The Docs Jekyll page :) 
+
+
 Marsceill, P., & Wang, M. (2026). Just the Docs (Version 0.12.0) [Computer software]. GitHub. https://github.com/just-the-docs/just-the-docs
