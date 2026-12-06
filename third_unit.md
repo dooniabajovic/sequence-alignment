@@ -49,4 +49,3 @@ Its main features are:
 * **Choose Bowtie2** when reads are short and clean and should match along their entire length, or when you want a lightweight, fast aligner with adjustable sensitivity.  
 * **If unsure,** check the documentation for the downstream tool you plan to use, because many pipelines specify the aligner they were validated with. Whichever you use, report the tool, version and parameters.
 
-- 
