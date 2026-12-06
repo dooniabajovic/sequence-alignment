@@ -184,5 +184,5 @@ As we can see from our dynamic programming that our final alignments differ quit
 - Below is a blank matrix pdf file, open it and fill it in with local or global alignment and a match, mismatch and gap penalty of your choice. How would the output of the local alignment change if the gap penalty were \-1?  
 - You are comparing a mother's and a daughter's DNA sample to see whether a mutation is present in one but not the other. Which algorithm is better suited, and why?
 
-[Download the PDF](/assets/blank.pdf)
+[Download the PDF](assets/blank.pdf)
 
