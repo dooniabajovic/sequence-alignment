@@ -1,6 +1,7 @@
 ---
-title: RLO
+title: Sequence Alignment 
 layout: home
+nav_order: 1
 ---
 
 # Sequence Alignment: From Central Dogma to Real-World Pipelines
@@ -81,6 +82,13 @@ Check your understanding (Unit 1\)
 1. In which direction does information flow in the standard central dogma?  
 2. Why is the central dogma important in sequence alignment?   
 3. What does a gap in an alignment represent?
+
+
+---
+title: Pairwise sequence alignment 
+layout: home
+nav_order: 2
+---
 
 # Unit 2: Pairwise sequence alignment
 
@@ -261,6 +269,12 @@ As we can see from our dynamic programming that our final alignments differ quit
 
 - For both local and global alignment, take the blank matrices and fill them in with a gap penalty of your choice. How would the output of the local alignment change if the gap penalty were \-1?  
 - You are comparing a mother's and a daughter's DNA sample to see whether a mutation is present in one but not the other. Which algorithm is better suited, and why?
+
+---
+title: Real-World Sequence Aligners 
+layout: home
+nav_order: 2
+---
 
 
 # Unit 3: Real-World Sequence Aligners
