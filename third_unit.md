@@ -12,7 +12,7 @@ nav_order: 4
 * Introduction to two common real-world aligners which use local and global alignment   
 * Explain how aligners work in practice with seed and extend  
 
-### 3.1 Introduction to Bowtie2 and BWA-MEM 
+## 3.1 Introduction to Bowtie2 and BWA-MEM 
 
 BWA-MEM and Bowtie2 are two of the most widely used aligners for mapping short sequencing reads to a reference genome. Both are fast because both avoid running full dynamic programming over the whole genome. They use an index of the reference to find candidate locations quickly, then use a Smith-Waterman or Needleman-Wunsch-style alignment to score each candidate. The main differences are in how they treat the ends of reads, how well they handle longer reads and split reads, and what they were designed for.
 
