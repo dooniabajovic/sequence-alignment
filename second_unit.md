@@ -1,7 +1,7 @@
 ---
 title: Pairwise sequence alignment 
 layout: home
-nav_order: 2
+nav_order: 3
 ---
 
 # Unit 2: Pairwise sequence alignment
