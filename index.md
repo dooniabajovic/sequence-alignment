@@ -86,7 +86,6 @@ Check your understanding (Unit 1\)
 
 ---
 title: Pairwise sequence alignment 
-layout: home
 nav_order: 2
 ---
 
