@@ -1,8 +1,8 @@
 
 ---
-title: Real-World Sequence Aligners 
+title: Real-World Sequence Aligners
 layout: home
-nav_order: 3
+nav_order: 2
 ---
 
 
