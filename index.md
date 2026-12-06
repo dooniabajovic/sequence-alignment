@@ -1,7 +1,7 @@
 ---
 title: Introduction to Sequence Alignment and Why it Matters 
 layout: home
-nav_order: 1
+nav_order: 2
 ---
 
 # Sequence Alignment: From Central Dogma to Real-World Pipelines
