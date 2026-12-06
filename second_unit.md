@@ -1,5 +1,5 @@
 ---
-title: Pairwise sequence alignment 
+title: Unit 2 
 layout: home
 nav_order: 3
 ---
